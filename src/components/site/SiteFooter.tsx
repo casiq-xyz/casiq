@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { BRAND, CHAIN, hasGithub } from "@/config/brand";
+import { BRAND, CHAIN, hasGithub, shortAddress } from "@/config/brand";
 import { CONTRACTS, CONTRACT_NAME, ledgerLive } from "@/config/contracts";
 import { NAV } from "@/config/nav";
 import { CaBox } from "@/components/site/CaCopy";
@@ -50,7 +50,7 @@ export function SiteFooter() {
               <li>
                 {live ? (
                   <a href={`${CHAIN.explorer}/address/${CONTRACTS.ledger}?tab=logs`} target="_blank" rel="noreferrer">
-                    {CONTRACT_NAME} events
+                    {CONTRACT_NAME} {shortAddress(CONTRACTS.ledger)}
                   </a>
                 ) : (
                   <span>{CONTRACT_NAME}: not deployed yet</span>

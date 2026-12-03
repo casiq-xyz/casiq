@@ -13,7 +13,7 @@ export const maxDuration = 30;
  * GET /api/quotes            every quote pair committed to CasiqQuoteLedger (from its events), newest first, with line counts
  *                            and settlement, plus which blocks were read.
  * GET /api/quotes?id=<n>     one quote: getQuote() and report() read from the contract now, and its events (lines with tx hashes).
- * Before the ledger is deployed both answer { deployed: false }.
+ * Without a ledger address (a build with none configured) both answer { deployed: false }.
  */
 export async function GET(request: Request) {
   if (!(await allowPublic(getStore(), request, "quotes", 40, 900))) return tooMany();

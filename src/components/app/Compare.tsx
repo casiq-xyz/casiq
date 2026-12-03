@@ -145,7 +145,7 @@ export function Compare() {
   );
 }
 
-/* Once the ledger is deployed, the same two tasks go through the contract's compare() by eth_call and both answers are shown. */
+/* With the ledger live, the same two tasks go through the contract's compare() by eth_call and both answers are shown. */
 function ContractCheck({ a, b, netA, netB }: { a: TaskInput; b: TaskInput; netA: bigint; netB: bigint }) {
   const [res, setRes] = useState<{ ok: boolean; text: string } | null>(null);
   const key = `${a.reward}-${a.dataCost}-${a.computeCost}-${b.reward}-${b.dataCost}-${b.computeCost}`;

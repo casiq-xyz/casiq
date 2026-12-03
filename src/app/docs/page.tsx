@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { PageHead } from "@/components/site/PageHead";
 import { BRAND, CHAIN } from "@/config/brand";
-import { CONTRACTS, CONTRACT_NAME, ledgerLive } from "@/config/contracts";
+import { CONTRACTS, CONTRACT_NAME, ledgerLive, sourceVerified } from "@/config/contracts";
 import { USDG } from "@/config/dex";
 import { pageMeta } from "@/lib/seo";
 
@@ -36,7 +36,7 @@ export default function DocsPage() {
         <div className="wrap grid gap-16 grid-cols-1">
           <div className="grid gap-6 md:grid-cols-2 grid-cols-1" data-rows="">
             {[
-              ["01", "Compare", `Two tasks, each with a reward, a data price and a compute estimate. Net = reward − data − compute. The page shows both nets and the gap as you type (browser arithmetic; once the ledger is deployed it is also checked against the contract's compare()).`],
+              ["01", "Compare", `Two tasks, each with a reward, a data price and a compute estimate. Net = reward − data − compute. The page shows both nets and the gap as you type (browser arithmetic${live ? ", checked against the contract's compare() by eth_call" : "; checked against the contract's compare() once it is live"}).`],
               ["02", "Commit", `commitPair(asset, poster, A, B, chosen, settleWindow) stores both quotes, the task chosen and the block time. Asset: USDG (${USDG.slice(0, 6)}…${USDG.slice(-4)}) or native ETH. Task references are hashes of your text. Nothing can be changed afterwards.`],
               ["03", "Record", "Real costs of the chosen task, as they happen: pay the provider through the ledger (Paid), or record an invoice paid elsewhere signed with EIP-712 by the manager or a reporter (Signed), optionally co-signed by the provider (Confirmed). The reward: paid through the ledger to the manager, or declared."],
               ["04", "Settle", "settle() computes, on chain: estimated net of the chosen task, actual net (reward received − all costs), the component that came in worst against the quote (data, compute, costs not in the quote, or a reward shortfall) and the largest single cost. Stored for good."],
@@ -132,7 +132,8 @@ node examples/casiq-cost-line.mjs report --quote 7`}</pre>
               <li>ETH amounts are shown in USD only with Chainlink ETH/USD on {CHAIN.name} (0x78F3…d3A9) and its update time.</li>
               <li>Tokens that take a fee on transfer are refused (the provider must receive exactly the amount). Only USDG and ETH are offered on the site; the contract accepts any ERC-20 with code.</li>
               <li>
-                Proof of this deployment: <a className="link-u" href="/api/proof">/api/proof</a>. Status: {live ? <a className="link-u break mono" href={`${CHAIN.explorer}/address/${CONTRACTS.ledger}?tab=logs`}>{CONTRACTS.ledger}</a> : "the ledger is not deployed yet; every write says so and stays disabled."}
+                Proof of this deployment: <a className="link-u" href="/api/proof">/api/proof</a>. Status: {live ? <a className="link-u break mono" href={`${CHAIN.explorer}/address/${CONTRACTS.ledger}?tab=contract`}>{CONTRACTS.ledger}</a> : "the ledger is not deployed yet; every write says so and stays disabled."}
+                {live && ` (deployed at block ${CONTRACTS.block.toLocaleString("en-US")}${sourceVerified() ? "; source verified on Sourcify (creation and runtime match), and npm run verify-deployment prints MATCH against this build" : ""}).`}
               </li>
             </ul>
             <Link href="/compare" className="btn solid w-fit">

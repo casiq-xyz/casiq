@@ -1,5 +1,5 @@
 import { BRAND, CHAIN, TOKEN, hasGithub } from "@/config/brand";
-import { CONTRACTS, ledgerLive } from "@/config/contracts";
+import { CONTRACTS, ledgerLive, sourceVerified } from "@/config/contracts";
 
 export const dynamic = "force-static";
 
@@ -15,7 +15,7 @@ export function GET() {
     `Docs, roles, EIP-712 types, agent script: ${BRAND.url}/docs`,
     `Proof of deployment: ${BRAND.url}/api/proof`,
     `Health: ${BRAND.url}/api/health`,
-    `CasiqQuoteLedger: ${ledgerLive() ? `${CONTRACTS.ledger} (${CHAIN.explorer}/address/${CONTRACTS.ledger})` : "not deployed yet"}`,
+    `CasiqQuoteLedger: ${ledgerLive() ? `${CONTRACTS.ledger} (${CHAIN.explorer}/address/${CONTRACTS.ledger}), deployed at block ${CONTRACTS.block}${sourceVerified() ? ", source verified" : ""}` : "not deployed yet"}`,
     `Token ${BRAND.symbol}: ${TOKEN.isLive ? BRAND.ca : "TBA (not launched)"}`,
     ...(hasGithub ? [`Source: ${BRAND.github}`] : []),
     ...(BRAND.hasX ? [`X: ${BRAND.x}`] : []),

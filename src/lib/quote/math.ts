@@ -1,6 +1,6 @@
 /*
- * The same arithmetic as contracts/src/CasiqMarginMath.sol, in the browser. The compare page runs it as you type; once the
- * ledger is deployed the page also asks the contract's compare() through eth_call and shows whether both agree.
+ * The same arithmetic as contracts/src/CasiqMarginMath.sol, in the browser. The compare page runs it as you type; with the
+ * ledger live the page also asks the contract's compare() through eth_call and shows whether both agree.
  */
 
 export type TaskInput = { reward: bigint; dataCost: bigint; computeCost: bigint };

@@ -1,5 +1,5 @@
 import { BRAND, CHAIN, TOKEN, hasGithub } from "@/config/brand";
-import { CONTRACTS, CONTRACT_NAME, ledgerLive } from "@/config/contracts";
+import { CONTRACTS, CONTRACT_NAME, ledgerLive, sourceVerified } from "@/config/contracts";
 import { allowPublic, tooMany } from "@/lib/guard";
 import { getStore } from "@/lib/server/store";
 import { ledgerView } from "@/lib/server/ledger";
@@ -49,7 +49,7 @@ export async function GET(request: Request) {
       chain: { name: CHAIN.name, expectedChainId: CHAIN.id, chainIdFromRpc: chainId, latestBlock: latest, explorer: CHAIN.explorer },
       contracts: {
         [CONTRACT_NAME]: ledgerLive()
-          ? { address: CONTRACTS.ledger, deployBlock: CONTRACTS.block, deployTx: CONTRACTS.tx || null, hasCode: code, explorer: `${CHAIN.explorer}/address/${CONTRACTS.ledger}` }
+          ? { address: CONTRACTS.ledger, deployBlock: CONTRACTS.block, deployTx: CONTRACTS.tx || null, hasCode: code, sourceVerified: sourceVerified(), explorer: `${CHAIN.explorer}/address/${CONTRACTS.ledger}` }
           : { address: null, status: "not deployed yet" },
       },
       events,

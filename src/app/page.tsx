@@ -1,6 +1,6 @@
 import Link from "next/link";
-import { BRAND, CHAIN } from "@/config/brand";
-import { CONTRACT_NAME, ledgerLive } from "@/config/contracts";
+import { BRAND, CHAIN, shortAddress } from "@/config/brand";
+import { CONTRACTS, CONTRACT_NAME, ledgerLive, sourceVerified } from "@/config/contracts";
 import { TILE_SRC } from "@/components/site/Mark";
 import { Letters } from "@/components/site/Letters";
 import { Marquee } from "@/components/site/Marquee";
@@ -72,7 +72,17 @@ export default function Home() {
             </Link>
           </div>
           <p className="tiny mt-6" data-reveal="" style={{ "--delay": "300ms" } as React.CSSProperties}>
-            {live ? `${CONTRACT_NAME} on ${CHAIN.name}.` : `${CONTRACT_NAME}: not deployed yet. Comparing works now; committing opens once it is live.`}
+            {live ? (
+              <>
+                {CONTRACT_NAME} is live on {CHAIN.name}:{" "}
+                <a className="link-u mono" href={`${CHAIN.explorer}/address/${CONTRACTS.ledger}`} target="_blank" rel="noreferrer">
+                  {shortAddress(CONTRACTS.ledger)}
+                </a>
+                {sourceVerified() ? ", source verified." : "."}
+              </>
+            ) : (
+              `${CONTRACT_NAME}: not deployed yet. Comparing works now; committing opens once it is live.`
+            )}
           </p>
         </div>
         <div className="cue" aria-hidden="true">
