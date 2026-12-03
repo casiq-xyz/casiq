@@ -21,8 +21,8 @@ const SLUG = "casiq";
 /** Shown upper case everywhere. The only place the ticker is written. */
 const TICKER = "CASIQ";
 const DOMAIN = "casiq.xyz";
-/** X account of the project. The order gives only "https://x.com/", so no handle is linked yet. */
-const X_HANDLE = "";
+/** X account of the project (named by the owner on 3 Dec 2026). Empty would hide every X link and meta tag. */
+const X_HANDLE: string = "casiqxyz";
 
 export const BRAND = {
   name: NAME,
