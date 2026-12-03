@@ -5,7 +5,7 @@ import { useState } from "react";
 import { BRAND, TOKEN, buyUrl, shortAddress } from "@/config/brand";
 import { CheckIcon, CopyIcon, ExternalIcon } from "@/components/site/Icons";
 
-/* Copy CA: one component family, one source (BRAND.ca). Before launch it says the address is not published and copies nothing. */
+/* Copy CA: one component family, one source (BRAND.ca). Before launch it shows "TBA" once, offers no Copy button, and its link icon opens /token. */
 
 export function useCopy(value: string) {
   const [copied, setCopied] = useState(false);
@@ -34,9 +34,12 @@ export function CaBox({ testid = "ca-box", className = "", compact = false }: { 
       <span className="v" title={live ? BRAND.ca : "Published at launch"} data-testid={`${testid}-value`}>
         {text}
       </span>
-      <button type="button" className="copy" onClick={copy} disabled={!live} aria-label={live ? "Copy the contract address" : "No contract address yet"} data-testid={`${testid}-copy`}>
-        {copied ? <CheckIcon size={12} /> : <CopyIcon size={12} />} {live ? (copied ? "Copied" : "Copy") : "TBA"}
-      </button>
+      {/* Before launch there is nothing to copy, so the button is left out and "TBA" appears once, in the value. */}
+      {live ? (
+        <button type="button" className="copy" onClick={copy} aria-label="Copy the contract address" data-testid={`${testid}-copy`}>
+          {copied ? <CheckIcon size={12} /> : <CopyIcon size={12} />} {copied ? "Copied" : "Copy"}
+        </button>
+      ) : null}
       {live ? (
         <a className="ext" href={buyUrl()} target="_blank" rel="noreferrer" aria-label="Open the token on the launchpad">
           <ExternalIcon size={13} />
