@@ -44,7 +44,7 @@ export const BRAND = {
   hasX: X_HANDLE.length > 0,
   xHandle: X_HANDLE ? `@${X_HANDLE}` : "",
   // Public source repository: none yet, so the link stays hidden.
-  github: "https://github.com/",
+  github: "https://github.com/casiq-xyz/casiq",
   ca: CA,
 } as const;
 
